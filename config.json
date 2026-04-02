@@ -1,0 +1,8 @@
+{
+  "bg1ee_dir": "C:/Program Files (x86)/Steam/steamapps/common/Baldur's Gate Enhanced Edition",
+  "bg2ee_dir": "C:/Program Files (x86)/Steam/steamapps/common/Baldur's Gate II Enhanced Edition",
+  "download_cache": "C:/code/bg-mod-orchestrator/cache",
+  "weidu_exe": "C:/code/bg-mod-orchestrator/tools/weidu.exe",
+  "log_dir": "C:/code/bg-mod-orchestrator/logs",
+  "backup_saves": true
+}

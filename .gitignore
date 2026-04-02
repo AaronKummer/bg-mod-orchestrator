@@ -1,0 +1,6 @@
+custom-mods/
+cache/
+logs/
+selections.json
+__pycache__/
+*.pyc
