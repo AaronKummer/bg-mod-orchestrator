@@ -1,0 +1,53 @@
+{
+  "success": [
+    "longer_road",
+    "npc_ee",
+    "faiths_and_powers",
+    "eet_tweaks"
+  ],
+  "failed": [
+    "kivan_deheriana",
+    "aerie_bg1",
+    "elric",
+    "violet",
+    "rengoku",
+    "aaitems",
+    "eet_gui",
+    "eet_end"
+  ],
+  "skipped": [
+    "bg1ub",
+    "bg1npc",
+    "eet",
+    "ascension",
+    "bg2ub",
+    "wheels_of_prophecy",
+    "transitions",
+    "dsotsc",
+    "ntotsc",
+    "stone_of_askavar",
+    "baldurans_seatower",
+    "dark_horizons",
+    "tower_of_deception",
+    "fishing_for_trouble",
+    "sellswords",
+    "gavin_bg1",
+    "gavin_bg2",
+    "xan_bg2",
+    "fade",
+    "kelsey",
+    "tyris_flare",
+    "auren_aseph",
+    "coran_bg2",
+    "ajantis_bg2",
+    "hubelpot",
+    "isra_bg1",
+    "isra_bg2",
+    "coran_bg1_friend",
+    "spell_revisions",
+    "mystic_theurge",
+    "tweaks_anthology",
+    "permadeath",
+    "scs"
+  ]
+}

@@ -1,0 +1,466 @@
+[
+  {
+    "mod_id": "weidu",
+    "repo": "WeiDUorg/weidu",
+    "tag": "v251.00",
+    "release_name": "v251.00",
+    "asset_name": "WeiDU-Windows-251.zip",
+    "download_url": "https://github.com/WeiDUorg/weidu/releases/download/v251.00/WeiDU-Windows-251.zip",
+    "size": 2322613
+  },
+  {
+    "mod_id": "dlc_merger",
+    "repo": "Argent77/A7-DlcMerger",
+    "tag": "v1.8",
+    "release_name": "DLC Merger 1.8",
+    "asset_name": "win-64bit-DlcMerger-v1.8.zip",
+    "download_url": "https://github.com/Argent77/A7-DlcMerger/releases/download/v1.8/win-64bit-DlcMerger-v1.8.zip",
+    "size": 1424324
+  },
+  {
+    "mod_id": "bg1ub",
+    "repo": "Pocket-Plane-Group/bg1ub",
+    "tag": "v17.1",
+    "release_name": "BG1 Unfinished Business v17.1",
+    "asset_name": "bg1-unfinished-business-v17.1.zip",
+    "download_url": "https://github.com/Pocket-Plane-Group/bg1ub/releases/download/v17.1/bg1-unfinished-business-v17.1.zip",
+    "size": 17115040
+  },
+  {
+    "mod_id": "bg1npc",
+    "repo": "Gibberlings3/BG1NPC",
+    "tag": "v32",
+    "release_name": "Version 32",
+    "asset_name": "the-bg1npc-project-v32.zip",
+    "download_url": "https://github.com/Gibberlings3/BG1NPC/releases/download/v32/the-bg1npc-project-v32.zip",
+    "size": 30153028
+  },
+  {
+    "mod_id": "eet",
+    "repo": "Gibberlings3/EET",
+    "tag": "v14.1",
+    "download_url": "https://api.github.com/repos/Gibberlings3/EET/zipball/v14.1",
+    "asset_name": "eet-source.zip"
+  },
+  {
+    "mod_id": "ascension",
+    "repo": "Gibberlings3/Ascension",
+    "tag": "2.1.0",
+    "release_name": "Ascension 2.1.0",
+    "asset_name": "ascension-2.1.0.zip",
+    "download_url": "https://github.com/Gibberlings3/Ascension/releases/download/2.1.0/ascension-2.1.0.zip",
+    "size": 7826251
+  },
+  {
+    "mod_id": "bg2ub",
+    "repo": "Pocket-Plane-Group/UnfinishedBusiness",
+    "tag": "v28",
+    "release_name": "WeiDU 247 and Imoen 4 Ever",
+    "asset_name": "ub-v28.zip",
+    "download_url": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/releases/download/v28/ub-v28.zip",
+    "size": 6969494
+  },
+  {
+    "mod_id": "wheels_of_prophecy",
+    "repo": "Gibberlings3/WheelsOfProphecy",
+    "tag": "v8.5",
+    "release_name": "Version 8.5",
+    "asset_name": "lin-wheels-v8.5.tar.gz",
+    "download_url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/lin-wheels-v8.5.tar.gz",
+    "size": 3521828
+  },
+  {
+    "mod_id": "transitions",
+    "repo": "Gibberlings3/transitions",
+    "tag": "v2.4",
+    "release_name": "Transitions v2.4",
+    "asset_name": "transitions-v2.4.zip",
+    "download_url": "https://github.com/Gibberlings3/transitions/releases/download/v2.4/transitions-v2.4.zip",
+    "size": 4641392
+  },
+  {
+    "mod_id": "quest_pack",
+    "repo": "Pocket-Plane-Group/QuestPack",
+    "error": "release not found"
+  },
+  {
+    "mod_id": "dsotsc",
+    "repo": "SpellholdStudios/DSotSC",
+    "tag": "v4-2",
+    "release_name": "Version 4.2",
+    "asset_name": "dark-side-of-the-sword-coast-v4.2.zip",
+    "download_url": "https://github.com/SpellholdStudios/DSotSC/releases/download/v4-2/dark-side-of-the-sword-coast-v4.2.zip",
+    "size": 32810167
+  },
+  {
+    "mod_id": "ntotsc",
+    "repo": "Spellhold-Studios/NTotSC",
+    "tag": "v5.0.0",
+    "release_name": "Version 5.0.0",
+    "asset_name": "northern-tales-of-the-sword-coast-5.0.0.zip",
+    "download_url": "https://github.com/Spellhold-Studios/NTotSC/releases/download/v5.0.0/northern-tales-of-the-sword-coast-5.0.0.zip",
+    "size": 137520861
+  },
+  {
+    "mod_id": "stone_of_askavar",
+    "repo": "red-carnelian/The-Stone-of-Askavar",
+    "tag": "2.8",
+    "release_name": "The Stone of Askavar",
+    "asset_name": "tsoaV2_8.zip",
+    "download_url": "https://github.com/red-carnelian/The-Stone-of-Askavar/releases/download/2.8/tsoaV2_8.zip",
+    "size": 42315487
+  },
+  {
+    "mod_id": "baldurans_seatower",
+    "repo": "Gibberlings3/BS_Baldurans_Seatower",
+    "tag": "vEAOB.9",
+    "release_name": "Version EAOB.9",
+    "asset_name": "bs-baldurans-seatower-veaob.9.zip",
+    "download_url": "https://github.com/Gibberlings3/BS_Baldurans_Seatower/releases/download/vEAOB.9/bs-baldurans-seatower-veaob.9.zip",
+    "size": 97496802
+  },
+  {
+    "mod_id": "bone_hill",
+    "repo": "RoxanneSHS/BoneHill",
+    "tag": "v34",
+    "error": "No downloadable assets found"
+  },
+  {
+    "mod_id": "drizzt_saga",
+    "repo": "Black-Wyrm-Lair/Drizzt-Saga",
+    "error": "release not found"
+  },
+  {
+    "mod_id": "grey_clan",
+    "repo": "K4thos/TGC1e",
+    "error": "release not found"
+  },
+  {
+    "mod_id": "dark_horizons",
+    "repo": "The-Gate-Project/DarkHorizons",
+    "tag": "v3.05",
+    "release_name": "Dark Horizons v3.05",
+    "asset_name": "win-Dark.Horizons-v3.05.zip",
+    "download_url": "https://github.com/The-Gate-Project/DarkHorizons/releases/download/v3.05/win-Dark.Horizons-v3.05.zip",
+    "size": 48531964
+  },
+  {
+    "mod_id": "region_of_terror",
+    "repo": "SpellholdStudios/Region_of_Terror",
+    "tag": "v5.0",
+    "release_name": "Region of Terror v5.0",
+    "asset_name": "region-of-terror-v5.0.zip",
+    "download_url": "https://github.com/SpellholdStudios/Region_of_Terror/releases/download/v5.0/region-of-terror-v5.0.zip",
+    "size": 610901426
+  },
+  {
+    "mod_id": "longer_road",
+    "repo": "Spellhold-Studios/LongerRoad",
+    "tag": "2.0.7",
+    "release_name": "The Longer Road 2.0.7",
+    "asset_name": "the-longer-road-2.0.7.zip",
+    "download_url": "https://github.com/Spellhold-Studios/LongerRoad/releases/download/2.0.7/the-longer-road-2.0.7.zip",
+    "size": 12660911
+  },
+  {
+    "mod_id": "planar_sphere",
+    "repo": "The-Gate-Project/PlanarSphere",
+    "tag": "v26c",
+    "release_name": "",
+    "asset_name": "PlanarSphereMod26c.rar",
+    "download_url": "https://github.com/11jo/PlanarSphere/releases/download/v26c/PlanarSphereMod26c.rar",
+    "size": 4528854
+  },
+  {
+    "mod_id": "tower_of_deception",
+    "repo": "InfinityMods/TowerOfDeception",
+    "tag": "v4.1.0",
+    "release_name": "Tower of Deception v4.1.0",
+    "asset_name": "tower-of-deception-v4.1.0.zip",
+    "download_url": "https://github.com/Black-Wyrm-Lair/TowerOfDeception/releases/download/v4.1.0/tower-of-deception-v4.1.0.zip",
+    "size": 27929483
+  },
+  {
+    "mod_id": "fishing_for_trouble",
+    "repo": "Spellhold-Studios/FishingForTrouble",
+    "tag": "v3.2.11",
+    "release_name": "Fishing for Trouble v3.2.11",
+    "asset_name": "fishing-for-trouble-v3.2.11.zip",
+    "download_url": "https://github.com/Spellhold-Studios/FishingForTrouble/releases/download/v3.2.11/fishing-for-trouble-v3.2.11.zip",
+    "size": 196814876
+  },
+  {
+    "mod_id": "tales_deep_gardens",
+    "error": "Not a GitHub URL",
+    "url": "https://downloads.weaselmods.net/download/tales-of-the-deep-gardens/"
+  },
+  {
+    "mod_id": "sellswords",
+    "repo": "Pocket-Plane-Group/Sellswords",
+    "tag": "v9.1",
+    "release_name": "Version 9.1",
+    "asset_name": "the-sellswords-mod-for-baldurs-gate-ii-v9.1.zip",
+    "download_url": "https://github.com/Pocket-Plane-Group/Sellswords/releases/download/v9.1/the-sellswords-mod-for-baldurs-gate-ii-v9.1.zip",
+    "size": 26446268
+  },
+  {
+    "mod_id": "nehtaniel",
+    "error": "Not a GitHub URL",
+    "url": "https://www.nexusmods.com/baldursgate2ee/mods/60"
+  },
+  {
+    "mod_id": "gavin_bg1",
+    "repo": "Gibberlings3/Gavin_BG",
+    "tag": "v15",
+    "release_name": "Version 15",
+    "asset_name": "lin-gavin-v15.zip",
+    "download_url": "https://github.com/Gibberlings3/Gavin_BG/releases/download/v15/lin-gavin-v15.zip",
+    "size": 7023294
+  },
+  {
+    "mod_id": "gavin_bg2",
+    "repo": "Gibberlings3/Gavin_BG2",
+    "tag": "v24",
+    "release_name": "Version 24",
+    "asset_name": "lin-gavin_bg2-v24.zip",
+    "download_url": "https://github.com/Gibberlings3/Gavin_BG2/releases/download/v24/lin-gavin_bg2-v24.zip",
+    "size": 9529319
+  },
+  {
+    "mod_id": "kivan_deheriana",
+    "repo": "Gibberlings3/Kivan_and_Deheriana",
+    "tag": "v19",
+    "release_name": "Version 19",
+    "asset_name": "lin-kivan-v19.zip",
+    "download_url": "https://github.com/Gibberlings3/Kivan_and_Deheriana/releases/download/v19/lin-kivan-v19.zip",
+    "size": 9705048
+  },
+  {
+    "mod_id": "xan_bg2",
+    "repo": "Pocket-Plane-Group/Xan_for_BGII",
+    "tag": "v19",
+    "release_name": "Version 19",
+    "asset_name": "Xan_v19.zip",
+    "download_url": "https://github.com/Pocket-Plane-Group/Xan_for_BGII/releases/download/v19/Xan_v19.zip",
+    "size": 74295924
+  },
+  {
+    "mod_id": "xan_bg1_soundset",
+    "error": "Not a GitHub URL",
+    "url": "https://pocketplane.net/diversions-and-soundsets/"
+  },
+  {
+    "mod_id": "angelo",
+    "error": "Not a GitHub URL",
+    "url": "https://www.gibberlings3.net/mods/npcs/angelo/"
+  },
+  {
+    "mod_id": "fade",
+    "repo": "Spellhold-Studios/Fade-NPC",
+    "tag": "v5.6",
+    "release_name": "Version 5.6",
+    "asset_name": "Fade-v5.6.zip",
+    "download_url": "https://github.com/Spellhold-Studios/Fade-NPC/releases/download/v5.6/Fade-v5.6.zip",
+    "size": 10000433
+  },
+  {
+    "mod_id": "kelsey",
+    "repo": "Pocket-Plane-Group/Kelsey",
+    "tag": "v6",
+    "release_name": "Version 6",
+    "asset_name": "KelseyV6.zip",
+    "download_url": "https://github.com/Pocket-Plane-Group/Kelsey/releases/download/v6/KelseyV6.zip",
+    "size": 37250875
+  },
+  {
+    "mod_id": "tyris_flare",
+    "repo": "Gibberlings3/TyrisFlare",
+    "tag": "v12",
+    "release_name": "Version 12",
+    "asset_name": "lin-tyrisflare-v12.zip",
+    "download_url": "https://github.com/Gibberlings3/TyrisFlare/releases/download/v12/lin-tyrisflare-v12.zip",
+    "size": 21251394
+  },
+  {
+    "mod_id": "auren_aseph",
+    "repo": "Gibberlings3/AurenAseph",
+    "tag": "v13",
+    "release_name": "Version 13",
+    "asset_name": "lin-aurenaseph-v13.zip",
+    "download_url": "https://github.com/Gibberlings3/AurenAseph/releases/download/v13/lin-aurenaseph-v13.zip",
+    "size": 16427765
+  },
+  {
+    "mod_id": "amber",
+    "error": "Not a GitHub URL",
+    "url": "https://www.gibberlings3.net/mods/npcs/amber/"
+  },
+  {
+    "mod_id": "coran_bg2",
+    "repo": "Pocket-Plane-Group/Coran_for_BGII",
+    "tag": "v9",
+    "release_name": "Version 9",
+    "asset_name": "coran-npc-mod-for-baldurs-gate-ii-v9.zip",
+    "download_url": "https://github.com/Pocket-Plane-Group/Coran_for_BGII/releases/download/v9/coran-npc-mod-for-baldurs-gate-ii-v9.zip",
+    "size": 8234459
+  },
+  {
+    "mod_id": "ajantis_bg2",
+    "repo": "Gibberlings3/Ajantis_BG2",
+    "tag": "v21",
+    "release_name": "Version 21",
+    "asset_name": "win-ajantisbg2-v21.zip",
+    "download_url": "https://github.com/Gibberlings3/Ajantis_BG2/releases/download/v21/win-ajantisbg2-v21.zip",
+    "size": 7457815
+  },
+  {
+    "mod_id": "hubelpot",
+    "repo": "SpellholdStudios/Hubelpot_the_Vegetable_Merchant_NPC",
+    "tag": "v2.1.0",
+    "release_name": "Hubelpot NPC v2.1.0",
+    "asset_name": "hubelpot-the-vegetable-merchant-npc-v2.1.0.zip",
+    "download_url": "https://github.com/SpellholdStudios/Hubelpot_the_Vegetable_Merchant_NPC/releases/download/v2.1.0/hubelpot-the-vegetable-merchant-npc-v2.1.0.zip",
+    "size": 10028488
+  },
+  {
+    "mod_id": "isra_bg1",
+    "repo": "SpellholdStudios/Isra_NPC",
+    "tag": "v3.5",
+    "release_name": "Isra NPC v3.5",
+    "asset_name": "isra-npc-for-bg-v3.5.zip",
+    "download_url": "https://github.com/SpellholdStudios/Isra_NPC/releases/download/v3.5/isra-npc-for-bg-v3.5.zip",
+    "size": 8204587
+  },
+  {
+    "mod_id": "isra_bg2",
+    "repo": "SpellholdStudios/Isra_NPC_BG2",
+    "tag": "v3.1",
+    "release_name": "Isra NPC for BG2 v3.1",
+    "asset_name": "isra-npc-for-bgii-v3.1.zip",
+    "download_url": "https://github.com/SpellholdStudios/Isra_NPC_BG2/releases/download/v3.1/isra-npc-for-bgii-v3.1.zip",
+    "size": 12750941
+  },
+  {
+    "mod_id": "sirene_bg1",
+    "repo": "ArtemiusI/Sirene-BG1",
+    "tag": "v3.1",
+    "error": "No downloadable assets found"
+  },
+  {
+    "mod_id": "sirene_bg2",
+    "repo": "TheArtisanBG/Sirene-NPC-for-BG2-EE",
+    "error": "release not found"
+  },
+  {
+    "mod_id": "aura",
+    "repo": "ArtemiusI/Aura_BG1_BG2_EET",
+    "error": "release not found"
+  },
+  {
+    "mod_id": "recorder",
+    "repo": "Skitia/Recorder-BG1",
+    "error": "release not found"
+  },
+  {
+    "mod_id": "emily",
+    "error": "Not a GitHub URL",
+    "url": "https://skitias-stories.com/mods-view.php?name=Emily"
+  },
+  {
+    "mod_id": "verrsza_bg1",
+    "error": "Not a GitHub URL",
+    "url": "https://downloads.weaselmods.net/download/verrsza-bg1ee/"
+  },
+  {
+    "mod_id": "verrsza_bg2",
+    "error": "Not a GitHub URL",
+    "url": "https://downloads.weaselmods.net/download/verrsza-bg2ee/"
+  },
+  {
+    "mod_id": "coran_bg1_friend",
+    "repo": "Gibberlings3/CoranBGFriend",
+    "tag": "v5.2",
+    "release_name": "Version 5.2",
+    "asset_name": "corans-bg-extended-friendship-talks-v5.2.zip",
+    "download_url": "https://github.com/Gibberlings3/CoranBGFriend/releases/download/v5.2/corans-bg-extended-friendship-talks-v5.2.zip",
+    "size": 4965622
+  },
+  {
+    "mod_id": "crossmod_banter",
+    "repo": "Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II",
+    "tag": "v30",
+    "release_name": "Version 30",
+    "asset_name": "lin-crossmodbg2-v30.zip",
+    "download_url": "https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/lin-crossmodbg2-v30.zip",
+    "size": 2268189
+  },
+  {
+    "mod_id": "spell_revisions",
+    "repo": "Gibberlings3/SpellRevisions",
+    "tag": "v4.20",
+    "release_name": "Standing taller and taller",
+    "asset_name": "spell_rev-v4-20.zip",
+    "download_url": "https://github.com/Gibberlings3/SpellRevisions/releases/download/v4.20/spell_rev-v4-20.zip",
+    "size": 7620514
+  },
+  {
+    "mod_id": "faiths_and_powers",
+    "repo": "UnearthedArcana/Faiths_and_Powers",
+    "tag": "0.91.4",
+    "download_url": "https://api.github.com/repos/UnearthedArcana/Faiths_and_Powers/zipball/0.91.4",
+    "asset_name": "faiths_and_powers-source.zip"
+  },
+  {
+    "mod_id": "atweaks",
+    "error": "Not a GitHub URL",
+    "url": "https://www.shsforums.net/topic/38261-atweaks/"
+  },
+  {
+    "mod_id": "tweaks_anthology",
+    "repo": "Gibberlings3/Tweaks-Anthology",
+    "tag": "v18",
+    "release_name": "Version 18",
+    "asset_name": "lin-cdtweaks-v18.zip",
+    "download_url": "https://github.com/Gibberlings3/Tweaks-Anthology/releases/download/v18/lin-cdtweaks-v18.zip",
+    "size": 20903651
+  },
+  {
+    "mod_id": "npc_ee",
+    "repo": "UnearthedArcana/NPC_EE",
+    "tag": "6.5.5",
+    "download_url": "https://api.github.com/repos/UnearthedArcana/NPC_EE/zipball/6.5.5",
+    "asset_name": "npc_ee-source.zip"
+  },
+  {
+    "mod_id": "eet_tweaks",
+    "repo": "K4thos/EET_Tweaks",
+    "tag": "v1.12",
+    "download_url": "https://api.github.com/repos/K4thos/EET_Tweaks/zipball/v1.12",
+    "asset_name": "eet_tweaks-source.zip"
+  },
+  {
+    "mod_id": "item_randomiser",
+    "repo": "FredrikLindgren/randomiser",
+    "tag": "v7",
+    "release_name": "",
+    "asset_name": "lin-randomiser-v7.tar.gz",
+    "download_url": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/lin-randomiser-v7.tar.gz",
+    "size": 3058723
+  },
+  {
+    "mod_id": "scs",
+    "repo": "Gibberlings3/SwordCoastStratagems",
+    "tag": "v35.21",
+    "release_name": "Sword Coast Stratagems: Version 35.21",
+    "asset_name": "osx-stratagems-35.21.zip",
+    "download_url": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/osx-stratagems-35.21.zip",
+    "size": 59787494
+  },
+  {
+    "mod_id": "eet_end",
+    "repo": "Gibberlings3/EET",
+    "tag": "v14.1",
+    "download_url": "https://api.github.com/repos/Gibberlings3/EET/zipball/v14.1",
+    "asset_name": "eet_end-source.zip"
+  }
+]
