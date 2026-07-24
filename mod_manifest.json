@@ -34,21 +34,24 @@
       "tier": "0_prerequisites",
       "description": "Merges Steam/GOG DLC into the main game directory for mod compatibility",
       "url": "https://github.com/Argent77/A7-DlcMerger/releases",
-      "tp2": "setup-a7-dlcmerger.tp2",
+      "tp2": "DlcMerger/DlcMerger.tp2",
       "install_to": "both",
-      "components": [1],
+      "components": [
+        1
+      ],
       "notes": "Must be run on both BG1EE and BG2EE before any other mods"
     },
-
     {
       "id": "bg1ub",
       "name": "BG1 Unfinished Business",
       "tier": "1_pre_eet_bg1",
       "description": "Restores cut items, quests, dialogue, and encounters from BG1's original release",
       "url": "https://github.com/Pocket-Plane-Group/bg1ub/releases",
-      "tp2": "bg1ub/setup-bg1ub.tp2",
+      "tp2": "bg1ub/bg1ub.tp2",
       "install_to": "bg1ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "component_names": {
         "0": "Ice Island Level Two Restoration",
         "1": "The Mysterious Vial",
@@ -79,33 +82,48 @@
       "tier": "1_pre_eet_bg1",
       "description": "Massively expands depth of character and interaction with all BG1 Bioware NPCs",
       "url": "https://github.com/Gibberlings3/BG1NPC/releases",
-      "tp2": "bg1npc/setup-bg1npc.tp2",
+      "tp2": "bg1npc/bg1npc.tp2",
       "install_to": "bg1ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Native EET support. Install on BG1EE before merge."
     },
-
     {
       "id": "eet",
       "name": "Enhanced Edition Trilogy",
       "tier": "3_eet_core",
       "description": "Merges BG1EE into BG2EE creating a seamless trilogy experience",
       "url": "https://github.com/Gibberlings3/EET/releases",
-      "tp2": "eet/setup-eet.tp2",
+      "tp2": "EET/EET.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Core EET merge. Points to BG1EE directory during install."
     },
-
     {
       "id": "ascension",
       "name": "Ascension",
       "tier": "4_early_post_eet",
       "description": "David Gaider's original vision for the Throne of Bhaal finale - harder final battles, restored content, Balthazar can join you",
       "url": "https://github.com/Gibberlings3/Ascension/releases",
-      "tp2": "ascension/setup-ascension.tp2",
+      "tp2": "ascension/Ascension.tp2",
       "install_to": "bg2ee",
-      "components": [0, 1, 2, 3, 4],
+      "components": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500
+      ],
       "component_names": {
         "0": "Ascension core (rewritten Throne of Bhaal finale)",
         "1": "Tougher Abazigal",
@@ -121,9 +139,11 @@
       "tier": "4_early_post_eet",
       "description": "Restores dangling plots, loose ends, and dummied-out content from BG2",
       "url": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/releases",
-      "tp2": "setup-ub.tp2",
+      "tp2": "ub/setup-ub.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v27 RC1+ for EET. Restores cut BG2 content."
     },
     {
@@ -134,7 +154,9 @@
       "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases",
       "tp2": "wheelofprophecy/setup-wheelofprophecy.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Native EET support. Install after Ascension."
     },
     {
@@ -143,9 +165,11 @@
       "tier": "4_early_post_eet",
       "description": "Smooths transitions between BG campaigns - linger after boss defeats and progress at your own pace",
       "url": "https://github.com/Gibberlings3/transitions/releases",
-      "tp2": "transitions/setup-transitions.tp2",
+      "tp2": "transitions/transitions.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Designed for EET. Smooths campaign transitions."
     },
     {
@@ -156,19 +180,22 @@
       "url": "https://github.com/Pocket-Plane-Group/QuestPack/releases",
       "tp2": "setup-questpack.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "EET version available. Expands existing questlines."
     },
-
     {
       "id": "dsotsc",
       "name": "Dark Side of the Sword Coast",
       "tier": "5_quest_and_npc",
       "description": "5 major quests, new areas, spells, items, and 7 NPCs for the BG1 Sword Coast",
       "url": "https://github.com/SpellholdStudios/DSotSC/releases",
-      "tp2": "setup-dsotsc.tp2",
+      "tp2": "DSotSC/DSotSC.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Use the BGT/EET edition, NOT the BG:EE standalone version."
     },
     {
@@ -177,9 +204,11 @@
       "tier": "5_quest_and_npc",
       "description": "Several interconnected quests across new areas near Firewine Bridge, Field of the Dead, Beregost, and Nashkel",
       "url": "https://github.com/Spellhold-Studios/NTotSC/releases",
-      "tp2": "setup-ntotsc.tp2",
+      "tp2": "ntotsc/ntotsc.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v2.0+. No longer depends on DSotSC. EET compatible."
     },
     {
@@ -188,9 +217,11 @@
       "tier": "5_quest_and_npc",
       "description": "Main quest and several subquests with new items, areas, and creatures for BG1",
       "url": "https://github.com/red-carnelian/The-Stone-of-Askavar/releases",
-      "tp2": "setup-stoneofaskavar.tp2",
+      "tp2": "soa/setup-soa.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v1.9+. Select default option during install."
     },
     {
@@ -199,9 +230,11 @@
       "tier": "5_quest_and_npc",
       "description": "New Seatower district and quests in the city of Baldur's Gate, accessed via SW Docks",
       "url": "https://github.com/Gibberlings3/BS_Baldurans_Seatower/releases",
-      "tp2": "setup-seatower.tp2",
+      "tp2": "bst/setup-bst.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Early Access Open Beta - about 50% planned content playable."
     },
     {
@@ -212,7 +245,9 @@
       "url": "https://github.com/RoxanneSHS/BoneHill/releases",
       "tp2": "setup-bonehill.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v34+. Classic PnP module adaptation."
     },
     {
@@ -221,9 +256,11 @@
       "tier": "5_quest_and_npc",
       "description": "Brings Drizzt and company into BG1 with their own major quest, side quests, new areas, and forgeable items",
       "url": "https://github.com/Black-Wyrm-Lair/Drizzt-Saga/releases",
-      "tp2": "setup-drizztsaga.tp2",
+      "tp2": "drizztsaga/drizztsaga.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v3+. Select default option during install."
     },
     {
@@ -234,7 +271,9 @@
       "url": "https://github.com/K4thos/TGC1e/releases",
       "tp2": "setup-tgc1e.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v1.9+. K4thos made the EE+EET port."
     },
     {
@@ -243,9 +282,11 @@
       "tier": "5_quest_and_npc",
       "description": "Combat-heavy quest-line plus mini-quests, encounters, and items for BG1",
       "url": "https://github.com/The-Gate-Project/DarkHorizons/releases",
-      "tp2": "setup-darkhorizons.tp2",
+      "tp2": "DarkHorizons/DarkHorizons.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Install AFTER EET on BG2:EE directory."
     },
     {
@@ -256,7 +297,9 @@
       "url": "https://github.com/SpellholdStudios/Region_of_Terror/releases",
       "tp2": "setup-rot.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Install after IWD-EET mods for worldmap compatibility."
     },
     {
@@ -265,9 +308,11 @@
       "tier": "5_quest_and_npc",
       "description": "Resurrect Irenicus in ToB and recruit him as a party member with 4 epilogues",
       "url": "https://github.com/Spellhold-Studios/LongerRoad/releases",
-      "tp2": "longerroad/setup-longerroad.tp2",
+      "tp2": "LongerRoad/LongerRoad.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v2.0.1+. Install after Ascension."
     },
     {
@@ -278,7 +323,9 @@
       "url": "https://github.com/The-Gate-Project/PlanarSphere/releases",
       "tp2": "setup-planarsphere.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v2.9+. Install after EET."
     },
     {
@@ -287,9 +334,11 @@
       "tier": "5_quest_and_npc",
       "description": "Self-contained quest to a tower on a sea island - begins at the Crooked Crane inn, level 10-13 recommended",
       "url": "https://github.com/InfinityMods/TowerOfDeception/releases",
-      "tp2": "setup-towerofdeception.tp2",
+      "tp2": "tod/tod.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Updated for EE and EET."
     },
     {
@@ -298,9 +347,11 @@
       "tier": "5_quest_and_npc",
       "description": "Large non-linear quest with 5 new areas and beautiful custom art - starts via Elminster asking you to investigate a deserted village",
       "url": "https://github.com/Spellhold-Studios/FishingForTrouble/releases",
-      "tp2": "setup-fishingfortrouble.tp2",
+      "tp2": "FishingForTrouble/FishingForTrouble.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Native EET map compatibility. Beautiful area art."
     },
     {
@@ -311,7 +362,9 @@
       "url": "https://downloads.weaselmods.net/download/tales-of-the-deep-gardens/",
       "tp2": "setup-talesofthedeepgardens.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v12.96. WeiDU mod, no known incompatibilities."
     },
     {
@@ -320,9 +373,11 @@
       "tier": "5_quest_and_npc",
       "description": "Mercenary-themed quest mod for BG2",
       "url": "https://github.com/Pocket-Plane-Group/Sellswords/releases",
-      "tp2": "setup-sellswords.tp2",
+      "tp2": "Sellswords/Sellswords.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "BGII, BGT, BGII:EE, EET compatible."
     },
     {
@@ -333,19 +388,22 @@
       "url": "https://www.nexusmods.com/baldursgate2ee/mods/60",
       "tp2": "setup-nehtaniel.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "NexusMods version has EET support."
     },
-
     {
       "id": "gavin_bg1",
       "name": "Gavin NPC (BG1)",
       "tier": "5_quest_and_npc",
       "description": "Gavin, Morninglord of Lathander, found near Song of the Morning Temple in Beregost - romance and friendship",
-      "url": "https://github.com/Gibberlings3/Gavin_BG/releases",
-      "tp2": "gavin/setup-gavin.tp2",
+      "url": "",
+      "tp2": "gavin/gavin.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Native EET support."
     },
     {
@@ -353,10 +411,12 @@
       "name": "Gavin NPC (BG2)",
       "tier": "5_quest_and_npc",
       "description": "Gavin in BG2, found at Temple of Ilmater on the Copper Coronet roof - romance and friendship",
-      "url": "https://github.com/Gibberlings3/Gavin_BG2/releases",
+      "url": "",
       "tp2": "gavin_bg2/setup-gavin_bg2.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Native EET support."
     },
     {
@@ -367,7 +427,9 @@
       "url": "https://github.com/Gibberlings3/Kivan_and_Deheriana/releases",
       "tp2": "kivan/setup-kivan.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        100
+      ],
       "notes": "EET compatible."
     },
     {
@@ -376,9 +438,11 @@
       "tier": "5_quest_and_npc",
       "description": "The depressed elven enchanter from BG1 returns in BG2 with friendship/romance tracks",
       "url": "https://github.com/Pocket-Plane-Group/Xan_for_BGII/releases",
-      "tp2": "setup-xan.tp2",
+      "tp2": "Xan/xan.tp2",
       "install_to": "bg2ee",
-      "components": [0, 48],
+      "components": [
+        0
+      ],
       "component_names": {
         "0": "Xan NPC for BG2",
         "47": "Install alternate class for Xan?",
@@ -396,9 +460,11 @@
       "tier": "5_quest_and_npc",
       "description": "Replaces Xan BG2 mod's custom voice with the original BG1 soundset",
       "url": "https://pocketplane.net/diversions-and-soundsets/",
-      "tp2": "setup-xansoundset.tp2",
+      "tp2": "Xan/xan.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Install AFTER Xan BG2 NPC mod. Keeps the classic BG1 Xan voice throughout BG2/ToB."
     },
     {
@@ -409,7 +475,9 @@
       "url": "https://www.gibberlings3.net/mods/npcs/angelo/",
       "tp2": "setup-angelo.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v8+. EET compatible."
     },
     {
@@ -418,9 +486,11 @@
       "tier": "5_quest_and_npc",
       "description": "Fade, a fiery tiefling thief with great humor, as a joinable BG2 NPC",
       "url": "https://github.com/Spellhold-Studios/Fade-NPC/releases",
-      "tp2": "setup-fade.tp2",
+      "tp2": "fade/Setup-Fade.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "SHS maintains EE/EET compatibility."
     },
     {
@@ -429,9 +499,11 @@
       "tier": "5_quest_and_npc",
       "description": "Kelsey, a sorcerer NPC with full romance and friendship for BG2",
       "url": "https://github.com/Pocket-Plane-Group/Kelsey/releases",
-      "tp2": "setup-kelsey.tp2",
+      "tp2": "kelsey/kelsey.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "BGII, BGT, BGII:EE, EET."
     },
     {
@@ -440,9 +512,11 @@
       "tier": "5_quest_and_npc",
       "description": "Golden Axe-inspired red-haired amazon who hurls fire - joinable BG2 NPC",
       "url": "https://github.com/Gibberlings3/TyrisFlare/releases",
-      "tp2": "setup-tyrisflare.tp2",
+      "tp2": "tyrisflare/setup-tyrisflare.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "G3 hosted. EE compatible."
     },
     {
@@ -451,9 +525,11 @@
       "tier": "5_quest_and_npc",
       "description": "Young fighter from Beregost with extensive banters and quests for BG2",
       "url": "https://github.com/Gibberlings3/AurenAseph/releases",
-      "tp2": "setup-aurenaseph.tp2",
+      "tp2": "aurenaseph/setup-aurenaseph.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "G3 hosted. EE compatible."
     },
     {
@@ -464,7 +540,9 @@
       "url": "https://www.gibberlings3.net/mods/npcs/amber/",
       "tp2": "setup-amber.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "BG2:EE, BGT, EET."
     },
     {
@@ -473,9 +551,11 @@
       "tier": "5_quest_and_npc",
       "description": "Coran returns in BG2 with friendship path and Bioware NPC banters",
       "url": "https://github.com/Pocket-Plane-Group/Coran_for_BGII/releases",
-      "tp2": "setup-coran.tp2",
+      "tp2": "Coran/Coran.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v6+. BGII, BGT, BGII:EE, EET."
     },
     {
@@ -484,9 +564,11 @@
       "tier": "5_quest_and_npc",
       "description": "The BG1 paladin of the Radiant Heart joins in SoA and ToB",
       "url": "https://github.com/Gibberlings3/Ajantis_BG2/releases",
-      "tp2": "setup-ajantis.tp2",
+      "tp2": "ajantisbg2/ajantisbg2.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "BGII, BGT, BGII:EE, EET."
     },
     {
@@ -495,9 +577,11 @@
       "tier": "5_quest_and_npc",
       "description": "Hubelpot Thistledown, Totemic Druid vegetable merchant found in Waukeen's Promenade with ~30 banters and a quest",
       "url": "https://github.com/SpellholdStudios/Hubelpot_the_Vegetable_Merchant_NPC/releases",
-      "tp2": "setup-hubelpot.tp2",
+      "tp2": "hubelpot/hubelpot.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v2.0+. Native EET support."
     },
     {
@@ -506,9 +590,11 @@
       "tier": "5_quest_and_npc",
       "description": "Isra Ghadir, cavalier paladin of Sune Firehair, found in the Nashkel Mines region",
       "url": "https://github.com/SpellholdStudios/Isra_NPC/releases",
-      "tp2": "setup-isra.tp2",
+      "tp2": "isra/isra.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "BG:EE, BGT, EET."
     },
     {
@@ -517,9 +603,11 @@
       "tier": "5_quest_and_npc",
       "description": "Isra continues in BG2, found in Den of the Seven Vales in Waukeen's Promenade - playable through ToB",
       "url": "https://github.com/SpellholdStudios/Isra_NPC_BG2/releases",
-      "tp2": "setup-isra_bg2.tp2",
+      "tp2": "isra/isra.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "BG2:EE, BGT, EET."
     },
     {
@@ -530,7 +618,9 @@
       "url": "https://github.com/ArtemiusI/Sirene-BG1/releases",
       "tp2": "setup-sirene.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "BG:EE, SoD, EET."
     },
     {
@@ -541,7 +631,9 @@
       "url": "https://github.com/TheArtisanBG/Sirene-NPC-for-BG2-EE/releases",
       "tp2": "setup-sirene_bg2.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "BG2:EE, EET."
     },
     {
@@ -552,7 +644,9 @@
       "url": "https://github.com/ArtemiusI/Aura_BG1_BG2_EET/releases",
       "tp2": "setup-aura.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "All-in-one BG1/BG2/EET package."
     },
     {
@@ -563,7 +657,9 @@
       "url": "https://github.com/Skitia/Recorder-BG1/releases",
       "tp2": "setup-recorder.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v1.50+. BG2 content via Skitia's NPCs."
     },
     {
@@ -574,7 +670,9 @@
       "url": "https://skitias-stories.com/mods-view.php?name=Emily",
       "tp2": "setup-emily.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v1.59+. By Skitia."
     },
     {
@@ -585,7 +683,9 @@
       "url": "https://downloads.weaselmods.net/download/verrsza-bg1ee/",
       "tp2": "setup-verrsza.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "BG:EE and EET."
     },
     {
@@ -596,7 +696,9 @@
       "url": "https://downloads.weaselmods.net/download/verrsza-bg2ee/",
       "tp2": "setup-verrsza_bg2.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v2.4+. Install on BG2EE side."
     },
     {
@@ -605,9 +707,11 @@
       "tier": "5_quest_and_npc",
       "description": "18 new friendship banters with the protagonist for non-romanced Coran",
       "url": "https://github.com/Gibberlings3/CoranBGFriend/releases",
-      "tp2": "setup-coranbgfriend.tp2",
+      "tp2": "Coran/Coran.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "v5+. EET compatible."
     },
     {
@@ -616,21 +720,31 @@
       "tier": "5_quest_and_npc",
       "description": "Adds banters between mod NPCs in BG2 - collaborative community effort",
       "url": "https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases",
-      "tp2": "setup-crossmodbg2.tp2",
+      "tp2": "crossmodbg2/setup-crossmodbg2.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Install AFTER all NPC mods. v30+."
     },
-
     {
       "id": "spell_revisions",
       "name": "Spell Revisions",
       "tier": "6_spells_items",
       "description": "Comprehensive overhaul that fixes, tweaks, and enhances all arcane and divine spells - v4.20 stable",
       "url": "https://github.com/Gibberlings3/SpellRevisions/releases",
-      "tp2": "setup-spell_rev.tp2",
+      "tp2": "spell_rev/setup-spell_rev.tp2",
       "install_to": "bg2ee",
-      "components": [0, 10, 20, 30, 40, 50],
+      "components": [
+        0,
+        10,
+        20,
+        30,
+        55,
+        60,
+        65,
+        70
+      ],
       "component_names": {
         "0": "Spell Revisions (main component - all spell changes)",
         "10": "Deva and Planetar Avatars",
@@ -647,12 +761,21 @@
       "tier": "6_spells_items",
       "description": "Divine caster overhaul - deity selection, sphere system, new cleric/druid/paladin/ranger kits. Successor to Divine Remix.",
       "url": "https://github.com/UnearthedArcana/Faiths_and_Powers/releases",
-      "tp2": "setup-faiths_and_powers.tp2",
+      "tp2": "faiths_and_powers/Faiths_and_Powers.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        12,
+        25,
+        31,
+        33,
+        36,
+        40,
+        45,
+        75,
+        80
+      ],
       "notes": "v0.91 (Feb 2025). By SubtleDoctor. Install AFTER Spell Revisions, BEFORE SCS and Tweaks Anthology. EET compatible. Deity selection at character creation gives themed spell access for Mage/Cleric build."
     },
-
     {
       "id": "atweaks",
       "name": "aTweaks",
@@ -661,7 +784,24 @@
       "url": "https://www.shsforums.net/topic/38261-atweaks/",
       "tp2": "setup-atweaks.tp2",
       "install_to": "bg2ee",
-      "components": [100, 101, 102, 103, 104, 110, 120, 130, 140, 150, 160, 200, 201, 210, 500, 510],
+      "components": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        200,
+        201,
+        210,
+        500,
+        510
+      ],
       "component_names": {
         "100": "PnP Fiends: Restored Baatezu abilities (devils)",
         "101": "PnP Fiends: Restored Tanar'ri abilities (demons)",
@@ -688,12 +828,26 @@
       "tier": "7_tweaks",
       "description": "Nearly 400 components of cosmetic changes, house rules, and quality-of-life tweaks",
       "url": "https://github.com/Gibberlings3/Tweaks-Anthology/releases",
-      "tp2": "setup-cdtweaks.tp2",
+      "tp2": "cdtweaks/setup-cdtweaks.tp2",
       "install_to": "bg2ee",
       "components": [
-        1060, 2040, 2060, 2090, 2100, 2120, 2320,
-        2340, 2350,
-        3000, 3001, 3030, 3040, 3120, 3160, 3190, 3200
+        1060,
+        2040,
+        2060,
+        2090,
+        2100,
+        2120,
+        2320,
+        2340,
+        2350,
+        3000,
+        3001,
+        3030,
+        3040,
+        3120,
+        3160,
+        3190,
+        3200
       ],
       "component_names": {
         "1060": "Content: Stores sell higher stacks of items",
@@ -722,9 +876,11 @@
       "tier": "7_tweaks",
       "description": "Successor to Level 1 NPCs - adds in-game tomes to change any NPC's class, stats, kit, and proficiencies",
       "url": "https://github.com/UnearthedArcana/NPC_EE/releases",
-      "tp2": "setup-npc_ee.tp2",
+      "tp2": "setup-aanpcfix.tp2",
       "install_to": "bg2ee",
-      "components": [2000],
+      "components": [
+        2000
+      ],
       "component_names": {
         "2000": "NPC class/stat/kit choices (adds customization tome to every joinable NPC)"
       },
@@ -736,9 +892,11 @@
       "tier": "7_tweaks",
       "description": "EET-specific tweaks and quality-of-life adjustments by K4thos",
       "url": "https://github.com/K4thos/EET_Tweaks/releases",
-      "tp2": "setup-eettweaks.tp2",
+      "tp2": "EET/EET.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Designed specifically for EET."
     },
     {
@@ -747,12 +905,13 @@
       "tier": "7_tweaks",
       "description": "Large-scale random treasure mod that shuffles hundreds of items across BG1 and BG2",
       "url": "https://github.com/FredrikLindgren/randomiser/releases",
-      "tp2": "setup-randomiser.tp2",
+      "tp2": "setup-aaitems.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "Install LAST or near-last in the tweaks tier."
     },
-
     {
       "id": "scs",
       "name": "Sword Coast Stratagems",
@@ -762,14 +921,66 @@
       "tp2": "stratagems/setup-stratagems.tp2",
       "install_to": "bg2ee",
       "components": [
-        1000,
-        1510,
-        2000, 2010, 2020, 2030, 2040,
-        3070,
-        4040, 4050,
-        5060,
-        6000, 6010, 6020, 6030, 6050,
-        8000
+        5000,
+        5900,
+        6000,
+        6010,
+        6020,
+        6030,
+        6040,
+        6100,
+        6200,
+        6300,
+        6310,
+        6320,
+        6500,
+        6510,
+        6520,
+        6540,
+        6550,
+        6560,
+        6570,
+        6580,
+        6590,
+        7000,
+        7010,
+        7020,
+        7030,
+        7040,
+        7050,
+        7060,
+        7070,
+        7080,
+        7090,
+        7100,
+        7110,
+        7130,
+        7140,
+        7150,
+        7200,
+        7210,
+        7220,
+        7230,
+        7250,
+        8000,
+        8010,
+        8020,
+        8040,
+        8050,
+        8060,
+        8070,
+        8080,
+        8090,
+        8100,
+        8110,
+        8120,
+        8130,
+        8140,
+        8150,
+        8160,
+        8170,
+        8180,
+        8190
       ],
       "component_names": {
         "1000": "Initialise mod (required)",
@@ -820,17 +1031,125 @@
       },
       "notes": "MUST be installed near-last. Tactical permadeath loadout: all AI overhauls (mages, priests, potions, calls for help), all dangerous monster types (dragons, beholders, mind flayers, fiends, vampires), Breach consistency, key boss fights (Sarevok, Bodhi, Irenicus, Melissan). Skipped granular encounter tweaks - you'll be overpowered enough that smart AI matters more than individually tuned fights. Party AI scripts for convenience. Difficulty sub-choices: standard (not max) since permadeath."
     },
-
     {
       "id": "eet_end",
       "name": "EET End",
       "tier": "9_final",
       "description": "Finalizes the EET installation. Must always be the very last mod installed.",
       "url": "https://github.com/Gibberlings3/EET/releases",
-      "tp2": "eet_end/setup-eet_end.tp2",
+      "tp2": "EET_end/EET_end.tp2",
       "install_to": "bg2ee",
-      "components": [0],
+      "components": [
+        0
+      ],
       "notes": "ALWAYS the last mod installed. No exceptions."
+    },
+    {
+      "id": "aerie_bg1",
+      "name": "I Remember You (Aerie BG1)",
+      "tier": "5_quest_and_npc",
+      "description": "Homemade (Aaron)",
+      "url": "",
+      "tp2": "setup-irememberyou.tp2",
+      "install_to": "bg2ee",
+      "components": [
+        0,
+        1
+      ],
+      "notes": "custom mod, files pre-staged in game dir"
+    },
+    {
+      "id": "elric",
+      "name": "Elric of Melnibone",
+      "tier": "5_quest_and_npc",
+      "description": "Homemade (Aaron)",
+      "url": "",
+      "tp2": "setup-elric.tp2",
+      "install_to": "bg2ee",
+      "components": [
+        0,
+        1
+      ],
+      "notes": "custom mod, files pre-staged in game dir"
+    },
+    {
+      "id": "rengoku",
+      "name": "Rengoku (Flame Swordsman)",
+      "tier": "5_quest_and_npc",
+      "description": "Homemade (Aaron)",
+      "url": "",
+      "tp2": "setup-rengoku.tp2",
+      "install_to": "bg2ee",
+      "components": [
+        0
+      ],
+      "notes": "custom mod, files pre-staged in game dir"
+    },
+    {
+      "id": "violet",
+      "name": "Violet (Beyond the Planes)",
+      "tier": "5_quest_and_npc",
+      "description": "Homemade (Aaron)",
+      "url": "",
+      "tp2": "setup-violet.tp2",
+      "install_to": "bg2ee",
+      "components": [
+        0
+      ],
+      "notes": "custom mod, files pre-staged in game dir"
+    },
+    {
+      "id": "mystic_theurge",
+      "name": "Mystic Theurge Kit",
+      "tier": "5_quest_and_npc",
+      "description": "Homemade (Aaron)",
+      "url": "",
+      "tp2": "setup-theurge.tp2",
+      "install_to": "bg2ee",
+      "components": [
+        0
+      ],
+      "notes": "custom mod, files pre-staged in game dir"
+    },
+    {
+      "id": "dh_patch",
+      "name": "Dark Horizons FAI patch",
+      "tier": "5_quest_and_npc",
+      "description": "Homemade (Aaron)",
+      "url": "",
+      "tp2": "dh_patch.tp2",
+      "install_to": "bg2ee",
+      "components": [
+        0
+      ],
+      "notes": "custom mod, files pre-staged in game dir"
+    },
+    {
+      "id": "aaitems",
+      "name": "Custom Items (Whip, Deck)",
+      "tier": "6_spells_items",
+      "description": "Homemade (Aaron)",
+      "url": "",
+      "tp2": "setup-aaitems.tp2",
+      "install_to": "bg2ee",
+      "components": [
+        0,
+        1
+      ],
+      "notes": "custom mod, files pre-staged in game dir"
+    },
+    {
+      "id": "permadeath",
+      "name": "TPK Permadeath",
+      "tier": "7_tweaks",
+      "description": "Homemade (Aaron)",
+      "url": "",
+      "tp2": "setup-permadeath.tp2",
+      "install_to": "bg2ee",
+      "components": [
+        0
+      ],
+      "notes": "custom mod, files pre-staged in game dir"
     }
   ]
 }

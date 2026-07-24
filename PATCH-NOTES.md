@@ -1,5 +1,24 @@
 # EET Mod Suite - Patch Notes
 
+## 2026-07-24 — Orchestrator fixes (full 128-component install achieved)
+
+Reworked the installer to actually complete an end-to-end EET mega install. Root-cause fixes to `orchestrator.py`:
+
+- **Accept WeiDU exit code 3** ("installed with warnings") as success — was treating it as failure and halting. This was the primary blocker; most mods install with warnings.
+- **`--language 0`** added to all WeiDU calls — stops the interactive "Choose your language" prompt from hanging the install.
+- **`input="Y\n"*300`** on the subprocess — auto-confirms prompts like EET's BG:EE-path confirmation (was failing with `End_of_file`).
+- **Zipball-wrapper flattening** in `extract_mod()` — GitHub downloads extract into `Owner-Repo-hash/` dirs, which broke every mod's self-reference (killed EET core).
+- **Resume support** — skips mods already in WeiDU.log so a mid-run failure doesn't re-run EET.
+- **Stop-on-failure** — `run_install` now returns instead of `break` (was only breaking the current tier and cascading through broken installs).
+- **DLC Merger "both dirs"** now extracts into each game dir (was only extracting to BG2 → BG1 mods failed the "DLC Merger required" check).
+- **Timeout 30 min → 3 hr** — SCS with many components exceeds 30 min.
+
+Manifest: corrected 35 wrong tp2 paths + component numbers (Ascension, SCS, spell_rev, etc.), wired in homemade mods, configured Faiths & Powers (nuFnP). Original saved as `mod_manifest.backup.json`.
+
+Data fix: `override/stats.ids` was corrupted (entries split into duplicate lines), which broke script recompilation and blocked EET End; restored from the pre-SCS WeiDU backup.
+
+Result: clean 128-component EET trilogy (BG1→SoD→BG2→ToB), all custom mods included.
+
 ## 2026-04-06
 
 ### Rengoku v1.1 - NPC Banters

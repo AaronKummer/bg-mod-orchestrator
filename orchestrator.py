@@ -120,23 +120,55 @@ def extract_mod(archive_path: str, dest_dir: str, logger: logging.Logger) -> str
 
     logger.info(f"  Extracting: {os.path.basename(archive_path)}")
 
+    def _is_wrapper(name):
+        # GitHub zipball top dir looks like "Owner-Repo-<hexhash>"
+        parts = name.rsplit("-", 1)
+        return (len(parts) == 2 and len(parts[1]) >= 7
+                and all(c in "0123456789abcdef" for c in parts[1].lower()))
+
+    def _flatten(top_dir):
+        # Move the contents of a GitHub-zipball wrapper up to dest_dir so mod
+        # folders sit at the game root with their canonical names (EET/, etc.)
+        if not _is_wrapper(top_dir):
+            return
+        top_path = os.path.join(dest_dir, top_dir)
+        if not os.path.isdir(top_path):
+            return
+        for e in os.listdir(top_path):
+            src = os.path.join(top_path, e)
+            dst = os.path.join(dest_dir, e)
+            if os.path.exists(dst):
+                if os.path.isdir(dst):
+                    shutil.rmtree(dst)
+                else:
+                    os.remove(dst)
+            shutil.move(src, dst)
+        try:
+            os.rmdir(top_path)
+        except OSError:
+            pass
+        logger.info(f"    flattened zipball wrapper: {top_dir}")
+
     try:
         if archive_path.endswith(".zip"):
             with zipfile.ZipFile(archive_path, "r") as zf:
-                # Get the top-level directory name
                 names = zf.namelist()
                 top_dirs = set(n.split("/")[0] for n in names if "/" in n)
                 zf.extractall(dest_dir)
+                for td in top_dirs:
+                    _flatten(td)
                 if top_dirs:
-                    return os.path.join(dest_dir, list(top_dirs)[0])
+                    return dest_dir
 
         elif archive_path.endswith((".tar.gz", ".tgz")):
             with tarfile.open(archive_path, "r:gz") as tf:
                 names = tf.getnames()
                 top_dirs = set(n.split("/")[0] for n in names if "/" in n)
                 tf.extractall(dest_dir)
+                for td in top_dirs:
+                    _flatten(td)
                 if top_dirs:
-                    return os.path.join(dest_dir, list(top_dirs)[0])
+                    return dest_dir
 
     except Exception as e:
         logger.error(f"  Extraction failed: {e}")
@@ -152,7 +184,9 @@ def build_weidu_args(
     logger: logging.Logger,
 ) -> list[str]:
     """Build the WeiDU command line arguments."""
-    args = [weidu_exe, tp2_path, "--no-exit-pause", "--log", f"setup-{Path(tp2_path).stem}.debug"]
+    # --language 0 prevents the interactive "Choose your language" prompt from hanging the install
+    args = [weidu_exe, tp2_path, "--no-exit-pause", "--language", "0",
+            "--log", f"setup-{Path(tp2_path).stem}.debug"]
 
     # Build component selection string
     # WeiDU expects answers via stdin or --force-install-list
@@ -182,11 +216,16 @@ def run_weidu(
             cwd=game_dir,
             capture_output=True,
             text=True,
-            timeout=1800,  # 30 min timeout for large mods
+            input="Y\n" * 300,  # auto-confirm prompts (e.g. EET's BG:EE path) instead of hanging/EOF
+            timeout=10800,  # 3 hr timeout — SCS with many components can take an hour+
         )
 
-        if result.returncode == 0:
-            logger.info("  WeiDU completed successfully")
+        # WeiDU: 0 = clean success, 3 = installed WITH WARNINGS (still a successful install)
+        if result.returncode in (0, 3):
+            if result.returncode == 3:
+                logger.info("  WeiDU completed (installed with warnings)")
+            else:
+                logger.info("  WeiDU completed successfully")
             return True
         else:
             logger.error(f"  WeiDU failed (exit code {result.returncode})")
@@ -222,6 +261,19 @@ def install_mod(mod: dict, config: dict, selections: dict, logger: logging.Logge
         logger.info("  Tool mod - skip WeiDU install")
         return True
 
+    # Resume support: skip mods already recorded in WeiDU.log (avoids re-running EET etc.)
+    resume_dir = get_install_dir(mod, config)
+    weidu_log = os.path.join(resume_dir, "WeiDU.log")
+    tp2_name = os.path.basename(mod["tp2"]).upper()
+    if os.path.exists(weidu_log):
+        try:
+            with open(weidu_log, encoding="utf-8", errors="ignore") as wl:
+                if tp2_name in wl.read().upper():
+                    logger.info("  Already installed (found in WeiDU.log) - skipping")
+                    return True
+        except Exception:
+            pass
+
     # Use saved selections if available, otherwise use manifest defaults
     components = selections.get(mod_id, {}).get("components", mod.get("components", []))
 
@@ -237,9 +289,11 @@ def install_mod(mod: dict, config: dict, selections: dict, logger: logging.Logge
     if archive:
         extract_mod(archive, game_dir, logger)
 
-    # Handle special case: DLC Merger on both directories
+    # Handle special case: DLC Merger on both directories (extract into EACH dir first)
     if mod.get("install_to") == "both":
         for target_dir in [config["bg1ee_dir"], config["bg2ee_dir"]]:
+            if archive:
+                extract_mod(archive, target_dir, logger)
             tp2 = os.path.join(target_dir, mod["tp2"])
             if os.path.exists(tp2):
                 success = run_weidu(config["weidu_exe"], tp2, components, target_dir, logger)
@@ -362,7 +416,7 @@ def run_install(manifest: dict, config: dict, selections: dict, logger: logging.
                 logger.error(f"FAILED: {mod['name']} - stopping install")
                 print(f"\nInstall failed at: {mod['name']}")
                 print("Fix the issue and re-run to continue from this point.")
-                break
+                return results  # stop entirely (not just this tier) so failures don't cascade
 
     # Summary
     logger.info(f"\n\n{'='*60}")
