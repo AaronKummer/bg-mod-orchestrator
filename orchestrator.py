@@ -121,10 +121,21 @@ def extract_mod(archive_path: str, dest_dir: str, logger: logging.Logger) -> str
     logger.info(f"  Extracting: {os.path.basename(archive_path)}")
 
     def _is_wrapper(name):
-        # GitHub zipball top dir looks like "Owner-Repo-<hexhash>"
+        # GitHub source-archive top dir. Several shapes, all "Repo-<suffix>":
+        #   codeload zipball : "Owner-Repo-<hexhash>"  (>=7 hex chars)
+        #   branch download  : "Repo-master" / "Repo-main"
+        #   tag download     : "Repo-v1.2.3" / "Repo-1.2.3"
         parts = name.rsplit("-", 1)
-        return (len(parts) == 2 and len(parts[1]) >= 7
-                and all(c in "0123456789abcdef" for c in parts[1].lower()))
+        if len(parts) != 2:
+            return False
+        suffix = parts[1].lower()
+        if len(suffix) >= 7 and all(c in "0123456789abcdef" for c in suffix):
+            return True
+        if suffix in ("master", "main"):
+            return True
+        # version tag: optional leading 'v', then digit, then digits/dots
+        vtag = suffix[1:] if suffix.startswith("v") else suffix
+        return bool(vtag) and vtag[0].isdigit() and all(c in "0123456789." for c in vtag)
 
     def _flatten(top_dir):
         # Move the contents of a GitHub-zipball wrapper up to dest_dir so mod
@@ -197,6 +208,25 @@ def build_weidu_args(
     return args
 
 
+def installed_components(weidu_log_path: str, tp2_path: str) -> set[int]:
+    """Return the set of component numbers installed for a given tp2, per WeiDU.log.
+
+    Matches on the tp2 *basename* so that path style (slash/backslash, subfolder)
+    does not cause false negatives.
+    """
+    import re
+    if not os.path.exists(weidu_log_path):
+        return set()
+    base = os.path.basename(tp2_path).upper()
+    found: set[int] = set()
+    with open(weidu_log_path, encoding="utf-8", errors="ignore") as wl:
+        for line in wl:
+            m = re.match(r"~([^~]+)~ #\d+ #(\d+)", line)
+            if m and os.path.basename(m.group(1)).upper() == base:
+                found.add(int(m.group(2)))
+    return found
+
+
 def run_weidu(
     weidu_exe: str,
     tp2_path: str,
@@ -204,38 +234,71 @@ def run_weidu(
     game_dir: str,
     logger: logging.Logger,
 ) -> bool:
-    """Run WeiDU to install a mod. Returns True on success."""
+    """Run WeiDU to install a mod. Returns True on success.
+
+    After a successful WeiDU exit, VERIFIES every requested component actually
+    landed in WeiDU.log. A component that silently fails to install (e.g. a
+    recompile error, or a REQUIRE/FORBID guard) otherwise leaves a gap that the
+    exit code alone will not reveal -- this is what silently dropped Ascension #0.
+    """
     args = build_weidu_args(weidu_exe, tp2_path, components, game_dir, logger)
 
     logger.info(f"  Running: {' '.join(args)}")
     logger.info(f"  Working dir: {game_dir}")
 
+    # Stream WeiDU output to a FILE, not an in-memory pipe. High-output installs
+    # (SCS especially) can otherwise deadlock: WeiDU spawns a child that inherits
+    # the stdout pipe, WeiDU exits, and the parent blocks forever reading a pipe
+    # that never closes. A file has no such backpressure.
+    out_path = os.path.join(game_dir, f"_weidu_out_{os.path.basename(tp2_path)}.txt")
+
+    def _out_tail(n=1800):
+        try:
+            with open(out_path, encoding="utf-8", errors="replace") as fh:
+                return fh.read()[-n:]
+        except OSError:
+            return "(no output captured)"
+
     try:
-        result = subprocess.run(
-            args,
-            cwd=game_dir,
-            capture_output=True,
-            text=True,
-            input="Y\n" * 300,  # auto-confirm prompts (e.g. EET's BG:EE path) instead of hanging/EOF
-            timeout=10800,  # 3 hr timeout — SCS with many components can take an hour+
-        )
+        with open(out_path, "w", encoding="utf-8", errors="replace") as outf:
+            proc = subprocess.Popen(
+                args, cwd=game_dir, text=True,
+                stdin=subprocess.PIPE, stdout=outf, stderr=subprocess.STDOUT,
+            )
+            try:
+                # Auto-confirm prompts (e.g. EET's BG:EE path). force-install-list
+                # bounds the number of prompts, so a large fixed budget suffices.
+                proc.communicate(input="Y\n" * 2000, timeout=10800)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.communicate()
+                logger.error("  WeiDU timed out (killed)")
+                return False
+        rc = proc.returncode
 
         # WeiDU: 0 = clean success, 3 = installed WITH WARNINGS (still a successful install)
-        if result.returncode in (0, 3):
-            if result.returncode == 3:
-                logger.info("  WeiDU completed (installed with warnings)")
-            else:
-                logger.info("  WeiDU completed successfully")
+        if rc in (0, 3):
+            logger.info("  WeiDU completed (installed with warnings)" if rc == 3
+                        else "  WeiDU completed successfully")
+            # Verify requested components actually landed (catches silent per-component failures)
+            if components:
+                weidu_log = os.path.join(game_dir, "WeiDU.log")
+                landed = installed_components(weidu_log, tp2_path)
+                missing = [c for c in components if c not in landed]
+                if missing:
+                    logger.error(
+                        f"  COMPONENT VERIFICATION FAILED: requested {components} but "
+                        f"{missing} did NOT install (rolled back / guarded / errored)."
+                    )
+                    logger.error(f"  output tail: {_out_tail()}")
+                    return False
+                logger.info(f"  Verified {len(components)} component(s) present in WeiDU.log")
             return True
         else:
-            logger.error(f"  WeiDU failed (exit code {result.returncode})")
-            logger.error(f"  stdout: {result.stdout[-2000:] if result.stdout else 'empty'}")
-            logger.error(f"  stderr: {result.stderr[-2000:] if result.stderr else 'empty'}")
+            logger.error(f"  WeiDU failed (exit code {rc})")
+            logger.error(f"  output tail: {_out_tail()}")
             return False
 
-    except subprocess.TimeoutExpired:
-        logger.error("  WeiDU timed out after 30 minutes")
-        return False
     except FileNotFoundError:
         logger.error(f"  WeiDU executable not found: {weidu_exe}")
         return False
@@ -247,6 +310,84 @@ def get_install_dir(mod: dict, config: dict) -> str:
     if target == "bg1ee":
         return config["bg1ee_dir"]
     return config["bg2ee_dir"]
+
+
+def _norm(s: str) -> str:
+    """Lowercase and strip non-alphanumerics + common noise for fuzzy tp2 matching."""
+    s = os.path.basename(s).lower()
+    for junk in (".tp2", "setup-", "setup_", "-eet", "_eet"):
+        s = s.replace(junk, "")
+    return "".join(c for c in s if c.isalnum())
+
+
+def resolve_tp2(expected_tp2: str, game_dir: str, mod: dict, logger: logging.Logger) -> str:
+    """Return a usable tp2 path for this mod.
+
+    If the manifest's tp2 path exists, use it. Otherwise auto-discover the real
+    tp2 among the extracted files by fuzzy-matching the mod id / name / expected
+    basename -- this makes the installer self-healing against manifest path typos
+    and against GitHub archives whose folder/tp2 names differ from the guess.
+    """
+    exact = os.path.join(game_dir, expected_tp2)
+    if os.path.exists(exact):
+        return exact
+
+    import glob
+    candidates = glob.glob(os.path.join(game_dir, "*.tp2"))
+    candidates += glob.glob(os.path.join(game_dir, "*", "*.tp2"))
+    if not candidates:
+        return exact  # nothing to discover; caller will fail with a clear error
+
+    targets = {_norm(mod.get("id", "")), _norm(mod.get("name", "")),
+               _norm(os.path.basename(expected_tp2)),
+               _norm(os.path.dirname(expected_tp2))}
+    targets.discard("")
+
+    best, best_score = None, 0
+    for cand in candidates:
+        cn = _norm(cand)
+        cdir = _norm(os.path.basename(os.path.dirname(cand)))
+        score = 0
+        for t in targets:
+            if not t:
+                continue
+            if t == cn or t == cdir:
+                score = max(score, 3)
+            elif t in cn or cn in t or t in cdir or cdir in t:
+                score = max(score, 2)
+        if score > best_score:
+            best, best_score = cand, score
+
+    if best and best_score >= 2:
+        rel = os.path.relpath(best, game_dir)
+        logger.info(f"  tp2 auto-resolved: manifest '{expected_tp2}' -> found '{rel}'")
+        return best
+    return exact
+
+
+def apply_post_extract_fixes(mod: dict, game_dir: str, logger: logging.Logger) -> None:
+    """Apply declarative source patches to a freshly-extracted mod.
+
+    A mod entry may carry "post_extract_fixes": a list of {file, find, replace}
+    literal string substitutions applied to files under the mod folder. Used to
+    carry permanent fixes for upstream mod bugs (e.g. Ascension's ar6200 clone
+    regex that produces an invalid '!!' on this game's script layout).
+    """
+    for fix in mod.get("post_extract_fixes", []):
+        target = os.path.join(game_dir, fix["file"])
+        if not os.path.exists(target):
+            logger.info(f"  post-extract fix: target not found (skipped): {fix['file']}")
+            continue
+        with open(target, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+        if fix["find"] not in text:
+            # already patched or upstream changed — not an error, just note it
+            logger.info(f"  post-extract fix: pattern not present in {fix['file']} (skipped)")
+            continue
+        text = text.replace(fix["find"], fix["replace"])
+        with open(target, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        logger.info(f"  post-extract fix applied to {fix['file']}: {fix.get('note', '')}")
 
 
 def install_mod(mod: dict, config: dict, selections: dict, logger: logging.Logger) -> bool:
@@ -261,21 +402,27 @@ def install_mod(mod: dict, config: dict, selections: dict, logger: logging.Logge
         logger.info("  Tool mod - skip WeiDU install")
         return True
 
-    # Resume support: skip mods already recorded in WeiDU.log (avoids re-running EET etc.)
-    resume_dir = get_install_dir(mod, config)
-    weidu_log = os.path.join(resume_dir, "WeiDU.log")
-    tp2_name = os.path.basename(mod["tp2"]).upper()
-    if os.path.exists(weidu_log):
-        try:
-            with open(weidu_log, encoding="utf-8", errors="ignore") as wl:
-                if tp2_name in wl.read().upper():
-                    logger.info("  Already installed (found in WeiDU.log) - skipping")
-                    return True
-        except Exception:
-            pass
-
     # Use saved selections if available, otherwise use manifest defaults
     components = selections.get(mod_id, {}).get("components", mod.get("components", []))
+
+    # Resume support: skip a mod only if EVERY requested component is already in
+    # WeiDU.log. A component-level check (not just "tp2 name present") ensures a
+    # partial install -- e.g. Ascension with #0 missing -- is completed, not skipped.
+    resume_dir = get_install_dir(mod, config)
+    weidu_log = os.path.join(resume_dir, "WeiDU.log")
+    if components and os.path.exists(weidu_log):
+        # Match against the ACTUAL installed tp2 basename, not the manifest guess.
+        # Otherwise a mod whose real tp2 differs (e.g. manifest 'setup-tgc1e.tp2'
+        # vs installed 'TGC1E.tp2') is not recognised as installed, and reinstalling
+        # a mid-order mod forces a costly WeiDU uninstall/replay cascade.
+        resume_tp2 = resolve_tp2(mod["tp2"], resume_dir, mod, logger)
+        landed = installed_components(weidu_log, resume_tp2)
+        missing = [c for c in components if c not in landed]
+        if not missing:
+            logger.info(f"  Already installed ({len(components)} components present) - skipping")
+            return True
+        if landed:
+            logger.info(f"  Partial install detected — missing {missing}; will (re)install")
 
     if not components and mod_id in selections and selections[mod_id].get("skip"):
         logger.info("  Skipped by user selection")
@@ -288,21 +435,22 @@ def install_mod(mod: dict, config: dict, selections: dict, logger: logging.Logge
     game_dir = get_install_dir(mod, config)
     if archive:
         extract_mod(archive, game_dir, logger)
+        apply_post_extract_fixes(mod, game_dir, logger)
 
     # Handle special case: DLC Merger on both directories (extract into EACH dir first)
     if mod.get("install_to") == "both":
         for target_dir in [config["bg1ee_dir"], config["bg2ee_dir"]]:
             if archive:
                 extract_mod(archive, target_dir, logger)
-            tp2 = os.path.join(target_dir, mod["tp2"])
+            tp2 = resolve_tp2(mod["tp2"], target_dir, mod, logger)
             if os.path.exists(tp2):
                 success = run_weidu(config["weidu_exe"], tp2, components, target_dir, logger)
                 if not success:
                     return False
         return True
 
-    # Run WeiDU
-    tp2 = os.path.join(game_dir, mod["tp2"])
+    # Run WeiDU (auto-resolve the tp2 in case the manifest path differs from what extracted)
+    tp2 = resolve_tp2(mod["tp2"], game_dir, mod, logger)
     return run_weidu(config["weidu_exe"], tp2, components, game_dir, logger)
 
 

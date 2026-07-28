@@ -35,11 +35,11 @@
       "description": "Merges Steam/GOG DLC into the main game directory for mod compatibility",
       "url": "https://github.com/Argent77/A7-DlcMerger/releases",
       "tp2": "DlcMerger/DlcMerger.tp2",
-      "install_to": "both",
+      "install_to": "bg1ee",
       "components": [
         1
       ],
-      "notes": "Must be run on both BG1EE and BG2EE before any other mods"
+      "notes": "SoD DLC lives in BG:EE (BG1) only; on BG2:EE it self-skips ('BG:EE required'). Run on BG1 before EET."
     },
     {
       "id": "bg1ub",
@@ -131,7 +131,21 @@
         "3": "Tougher Demogorgon",
         "4": "Tougher Gromnir"
       },
-      "notes": "Must be installed before SCS. All tougher components recommended for tactical build."
+      "notes": "Must be installed before SCS. All tougher components recommended for tactical build.",
+      "post_extract_fixes": [
+        {
+          "file": "ascensionmain/ascension_main.tpa",
+          "find": "swap_out=~\\(InParty\\|IsValidForPartyDialogu?e?\\)(\"Sarevok\")~",
+          "replace": "swap_out=~InParty(\"Sarevok\")~",
+          "note": "avoid global REPLACE_TEXTUALLY matching adjacent !IsValidForPartyDialogue -> '!!' recompile crash on ar6200"
+        },
+        {
+          "file": "ascensionmain/ascension_main.tpa",
+          "find": "swap_out=~\\(InParty\\|IsValidForPartyDialogu?e?\\)(\"Imoen2\")~",
+          "replace": "swap_out=~InParty(\"Imoen2\")~",
+          "note": "same fix for the Imoen2 epilogue clone"
+        }
+      ]
     },
     {
       "id": "bg2ub",
@@ -152,7 +166,7 @@
       "tier": "4_early_post_eet",
       "description": "Adds nonlinearity to ToB Chapter 9 - tackle Balthazar, Sendai, and Abazigal in any order with expanded dialogue",
       "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases",
-      "tp2": "wheelofprophecy/setup-wheelofprophecy.tp2",
+      "tp2": "wheels/setup-wheels.tp2",
       "install_to": "bg2ee",
       "components": [
         0
@@ -178,7 +192,7 @@
       "tier": "4_early_post_eet",
       "description": "Collection of additional adventures expanding existing quests and adding new ones throughout SoA and ToB",
       "url": "https://github.com/Pocket-Plane-Group/QuestPack/releases",
-      "tp2": "setup-questpack.tp2",
+      "tp2": "d0questpack/setup-d0questpack.tp2",
       "install_to": "bg2ee",
       "components": [
         0
@@ -243,7 +257,7 @@
       "tier": "5_quest_and_npc",
       "description": "BG adaptation of classic PnP modules - travel to Restenford on the Isle of Lendore",
       "url": "https://github.com/RoxanneSHS/BoneHill/releases",
-      "tp2": "setup-bonehill.tp2",
+      "tp2": "BonehillEET/Setup-BonehillEET.tp2",
       "install_to": "bg2ee",
       "components": [
         0
@@ -269,7 +283,7 @@
       "tier": "5_quest_and_npc",
       "description": "First episode of a trilogy - main quest with several subquests and new areas",
       "url": "https://github.com/K4thos/TGC1e/releases",
-      "tp2": "setup-tgc1e.tp2",
+      "tp2": "TGC1e/TGC1E.tp2",
       "install_to": "bg2ee",
       "components": [
         0
@@ -769,7 +783,6 @@
         31,
         33,
         36,
-        40,
         45,
         75,
         80
@@ -841,7 +854,6 @@
         2340,
         2350,
         3000,
-        3001,
         3030,
         3040,
         3120,
@@ -925,7 +937,6 @@
         5900,
         6000,
         6010,
-        6020,
         6030,
         6040,
         6100,
@@ -934,7 +945,6 @@
         6310,
         6320,
         6500,
-        6510,
         6520,
         6540,
         6550,

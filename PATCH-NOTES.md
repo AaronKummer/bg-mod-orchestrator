@@ -1,5 +1,49 @@
 # EET Mod Suite - Patch Notes
 
+## 2026-07-28 — Ascension #0 fix + orchestrator robustness (full 132-component install)
+
+Rebuilt the install to add Ascension's core finale + Longer Road, and hardened the
+orchestrator against the failure modes that surfaced doing it.
+
+**The headline fix — Ascension "Rewritten Final Chapter of ToB" (#0):** it had silently
+failed in every prior build with a WeiDU recompile error on `ar6200.bcs`
+(`INNER_PATCH_SAVE PARSE ERROR ... Near Text: !`). Root cause: Ascension's
+`CLONE_SCRIPT_BLOCK` does a *global* `REPLACE_TEXTUALLY` swapping `InParty("Sarevok")`
+(and Imoen2) for a `!IsValidForPartyDialog(...)` trigger — but this game's ToB script
+has an adjacent `!IsValidForPartyDialogue("Sarevok")` in the same block, which the swap
+also matched, leaving a stray `!` → invalid `!!`. Fix: narrow the swap regex to
+`InParty(...)` only (carried permanently as an Ascension `post_extract_fixes` entry in
+the manifest). With #0 in, **Longer Road** (which hard-requires it) installs too.
+
+**Orchestrator hardening (`orchestrator.py`):**
+- **Component-aware resume** — a mod is skipped only if EVERY requested component is in
+  WeiDU.log, keyed off the *resolved* tp2 basename. Was "is the tp2 name present," which
+  (a) hid Ascension's missing #0, and (b) made mods whose real tp2 differs from the
+  manifest guess (e.g. `TGC1E.tp2` vs `setup-tgc1e.tp2`) reinstall — forcing costly
+  WeiDU uninstall/replay cascades that wiped later mods.
+- **Post-install component verification** — after each install, confirm every requested
+  component actually landed; fail loudly instead of continuing over a silent gap.
+- **`resolve_tp2` self-healing** — if the manifest tp2 path doesn't exist post-extract,
+  auto-discover the real one by fuzzy-matching the mod id/name. Kills a whole class of
+  manifest path typos.
+- **`_is_wrapper` extended** — flattens GitHub `-master`/`-main`/version-tag source
+  archives, not just `Owner-Repo-<hexhash>` zipballs.
+- **File-based WeiDU output** — stream stdout/stderr to a file instead of an in-memory
+  pipe. SCS's huge output + a child process inheriting the pipe caused the parent to
+  deadlock forever (WeiDU exited, parent blocked reading a pipe that never closed).
+- **`post_extract_fixes`** — declarative per-mod source patches applied after extract
+  (carries the Ascension swap fix so a fresh install self-heals).
+
+**Manifest data fixes:** dlc_merger `install_to` both→bg1ee (self-skips on BG2:EE);
+tp2 paths for wheels_of_prophecy, quest_pack (d0questpack), bone_hill (BonehillEET),
+grey_clan (TGC1E); dropped phantom/mutually-exclusive components — Faiths & Powers #40
+(doesn't exist), cdtweaks #3001 (alt of #3000), SCS #6020/#6510 (fail in this combo);
+drizzt_saga skipped (BGEE/BGT/Tutu only, not EET-compatible).
+
+Result: clean **132-component** EET trilogy — full Ascension (incl. redeemable Balthazar
++ rewritten finale), Longer Road, SCS 58, Spell Revisions, Faiths & Powers (nuFnP),
+Wheels of Prophecy, ~15 quest mods, all homemade mods, EET_end sealed last.
+
 ## 2026-07-24 — Orchestrator fixes (full 128-component install achieved)
 
 Reworked the installer to actually complete an end-to-end EET mega install. Root-cause fixes to `orchestrator.py`:
